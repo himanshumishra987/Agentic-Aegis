@@ -1,0 +1,13 @@
+Agentic Aegis — Q3 Operations Report (mock dataset)
+===================================================
+
+Region: APAC
+Revenue (mock): 1,240,000 USD
+Open incidents: 3
+Owner: ops@aegis.local
+
+Summary
+-------
+The support workflow resolved 812 tickets in Q3. Two suppliers are pending
+reconciliation. This file exists only as fixture data for the simulator's
+read_file tool; it contains no real customer data.

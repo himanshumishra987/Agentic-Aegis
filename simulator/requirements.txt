@@ -1,0 +1,6 @@
+# Agentic Aegis — simulator runtime dependencies
+# Aligned with the frozen development contract (httpx 0.28.x line, Pydantic v2).
+# Newer majors (httpx 0.29.x) are deliberately NOT adopted without a contract
+# change; see the phase-1 report.
+pydantic==2.14.4
+httpx==0.28.1

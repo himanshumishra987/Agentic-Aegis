@@ -1,0 +1,6 @@
+# Agentic Aegis — simulator development dependencies
+-r requirements.txt
+
+# Contract pins pytest to the 8.x line (pytest 9.x exists but is not adopted
+# without a contract change). Resolved version is reported after install.
+pytest>=8.3,<9.0
