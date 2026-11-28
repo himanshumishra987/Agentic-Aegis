@@ -25,9 +25,12 @@ export const aegisBaselineApi = {
    * GET /health
    * Gateway and service health check
    */
-  getHealth: async (): Promise<{ status: string }> => {
+  getHealth: async (signal?: AbortSignal): Promise<{ status: string }> => {
+    const rawBase = apiClient.defaults.baseURL || 'http://localhost:8000/api/v1';
+    const cleanRoot = rawBase.replace(/\/api\/v1\/?$/, '');
     const res = await apiClient.get('/health', {
-      baseURL: apiClient.defaults.baseURL?.replace('/api/v1', ''),
+      baseURL: cleanRoot,
+      signal,
     });
     return res.data;
   },
@@ -68,13 +71,16 @@ export const aegisBaselineApi = {
    * GET /api/v1/audit/events
    * Immutable telemetry and security event log stream
    */
-  getAuditEvents: async (params?: {
-    limit?: number;
-    offset?: number;
-    severity?: string;
-    event_type?: string;
-  }): Promise<{ items: AuditEvent[]; total: number }> => {
-    const res = await apiClient.get('/audit/events', { params });
+  getAuditEvents: async (
+    params?: {
+      limit?: number;
+      offset?: number;
+      severity?: string;
+      event_type?: string;
+    },
+    signal?: AbortSignal
+  ): Promise<{ items: AuditEvent[]; total: number }> => {
+    const res = await apiClient.get('/audit/events', { params, signal });
     return res.data;
   },
 
@@ -82,8 +88,8 @@ export const aegisBaselineApi = {
    * GET /api/v1/agents
    * Registered autonomous agents registry
    */
-  getAgents: async (): Promise<AgentRecord[]> => {
-    const res = await apiClient.get<AgentRecord[]>('/agents');
+  getAgents: async (signal?: AbortSignal): Promise<AgentRecord[]> => {
+    const res = await apiClient.get<AgentRecord[]>('/agents', { signal });
     return res.data;
   },
 
@@ -91,8 +97,8 @@ export const aegisBaselineApi = {
    * GET /api/v1/tools
    * Catalog of protected tools and permissions
    */
-  getTools: async (): Promise<ToolRecord[]> => {
-    const res = await apiClient.get<ToolRecord[]>('/tools');
+  getTools: async (signal?: AbortSignal): Promise<ToolRecord[]> => {
+    const res = await apiClient.get<ToolRecord[]>('/tools', { signal });
     return res.data;
   },
 };

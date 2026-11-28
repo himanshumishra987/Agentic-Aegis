@@ -23,10 +23,10 @@ describe('Agentic Aegis Frontend Foundation', () => {
 
   it('renders initial Security Overview page with standard triage bands', () => {
     render(<App />);
-    expect(screen.getByText('Four-Tier Graduated Triage')).toBeInTheDocument();
-    expect(screen.getByText('LOW (0 - 29)')).toBeInTheDocument();
-    expect(screen.getByText('MID (30 - 59)')).toBeInTheDocument();
-    expect(screen.getByText('HIGH (60 - 79)')).toBeInTheDocument();
-    expect(screen.getByText('CRITICAL (80 - 100)')).toBeInTheDocument();
+    expect(screen.getByText('Security Risk Classification Reference')).toBeInTheDocument();
+    expect(screen.getByText('LOW (0–29)')).toBeInTheDocument();
+    expect(screen.getByText('MID (30–59)')).toBeInTheDocument();
+    expect(screen.getByText('HIGH (60–79)')).toBeInTheDocument();
+    expect(screen.getByText('CRITICAL (80–100)')).toBeInTheDocument();
   });
 });
