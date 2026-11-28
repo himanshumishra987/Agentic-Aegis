@@ -39,8 +39,8 @@ export const aegisBaselineApi = {
    * POST /api/v1/scan
    * Standalone payload inspection (Boundary 1 & Boundary 2 check without tool execution)
    */
-  postScan: async (payload: ScanRequest): Promise<ScanResponse> => {
-    const res = await apiClient.post<ScanResponse>('/scan', payload);
+  postScan: async (payload: ScanRequest, signal?: AbortSignal): Promise<ScanResponse> => {
+    const res = await apiClient.post<ScanResponse>('/scan', payload, { signal });
     return res.data;
   },
 

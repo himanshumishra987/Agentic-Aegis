@@ -33,10 +33,12 @@ export interface RuleViolation {
 
 /** Schema for POST /api/v1/scan */
 export interface ScanRequest {
-  prompt?: string;
+  prompt_context?: string;
   retrieved_context?: string;
   tool_name?: string;
   arguments?: Record<string, unknown>;
+  agent_id?: string;
+  session_id?: string;
 }
 
 export interface ScanResponse {
