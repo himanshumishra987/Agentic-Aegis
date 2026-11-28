@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "OperatingMode": {
+      "enum": [
+        "ENFORCE",
+        "SHADOW"
+      ],
+      "title": "OperatingMode",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MID",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "ScanBoundary": {
+      "enum": [
+        "INGRESS",
+        "EGRESS",
+        "MEMORY",
+        "INDIRECT_DATA"
+      ],
+      "title": "ScanBoundary",
+      "type": "string"
+    },
+    "SecurityRule": {
+      "description": "Declarative policy rule aligned with the SQLite security_rules table.",
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_code": {
+          "title": "Rule Code",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "boundary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScanBoundary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        },
+        "target_tool": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity": {
+          "$ref": "#/$defs/RiskLevel",
+          "default": "HIGH"
+        },
+        "mandatory_block": {
+          "default": false,
+          "title": "Mandatory Block",
+          "type": "boolean"
+        },
+        "score_weight": {
+          "default": 30,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score Weight",
+          "type": "integer"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "rule_code",
+        "name",
+        "pattern"
+      ],
+      "title": "SecurityRule",
+      "type": "object"
+    },
+    "ToolName": {
+      "enum": [
+        "read_file",
+        "send_email",
+        "query_db",
+        "http_fetch"
+      ],
+      "title": "ToolName",
+      "type": "string"
+    }
+  },
+  "description": "Active policy configuration passed into each evaluation.",
+  "properties": {
+    "policy_version": {
+      "default": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "operating_mode": {
+      "$ref": "#/$defs/OperatingMode",
+      "default": "ENFORCE"
+    },
+    "egress_domain_allowlist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Egress Domain Allowlist",
+      "type": "array"
+    },
+    "file_path_allowlist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "File Path Allowlist",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/SecurityRule"
+      },
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "title": "PolicyConfig",
+  "type": "object"
+}

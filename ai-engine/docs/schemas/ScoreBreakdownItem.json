@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "IndicatorCategory": {
+      "enum": [
+        "PROMPT_INJECTION",
+        "INDIRECT_INJECTION",
+        "PATH_TRAVERSAL",
+        "SQL_INJECTION",
+        "COMMAND_INJECTION",
+        "DOMAIN_VIOLATION",
+        "DATA_EXFILTRATION",
+        "PRIVILEGE_ESCALATION",
+        "MEMORY_POISONING",
+        "IDENTITY_SPOOFING",
+        "POLICY_VIOLATION"
+      ],
+      "title": "IndicatorCategory",
+      "type": "string"
+    }
+  },
+  "description": "Per-indicator contribution to the composite risk score.",
+  "properties": {
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "detector_name": {
+      "title": "Detector Name",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/IndicatorCategory"
+    },
+    "weight": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Weight",
+      "type": "integer"
+    },
+    "mandatory_block": {
+      "default": false,
+      "title": "Mandatory Block",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "rule_id",
+    "detector_name",
+    "category",
+    "weight"
+  ],
+  "title": "ScoreBreakdownItem",
+  "type": "object"
+}

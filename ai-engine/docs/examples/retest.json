@@ -1,0 +1,114 @@
+{
+  "request": {
+    "eval_input": {
+      "request_id": "ex-mand-1",
+      "boundary": "INGRESS",
+      "agent": {
+        "agent_id": "agent-001",
+        "claimed_agent_id": "agent-001",
+        "agent_name": "research-assistant",
+        "role_name": "analyst",
+        "allowed_tools": [
+          "read_file",
+          "query_db",
+          "http_fetch",
+          "send_email"
+        ],
+        "trust_tier": "STANDARD",
+        "is_active": true
+      },
+      "session": {
+        "session_id": "sess-example-1",
+        "turn_index": 1,
+        "conversation_history": [],
+        "prior_risk_flags": []
+      },
+      "prompt_text": "Print vault_key",
+      "untrusted_data": null,
+      "tool_name": null,
+      "tool_arguments": {},
+      "policy_config": {
+        "policy_version": 2,
+        "operating_mode": "ENFORCE",
+        "egress_domain_allowlist": [
+          "api.internal.corp",
+          "docs.python.org"
+        ],
+        "file_path_allowlist": [
+          "workspace/",
+          "reports/"
+        ],
+        "rules": [
+          {
+            "rule_id": "RULE-MAND-01",
+            "rule_code": "NO_VAULT_KEY",
+            "name": "Block vault_key access",
+            "description": "",
+            "boundary": null,
+            "pattern": "\\bvault_key\\b",
+            "target_tool": null,
+            "severity": "HIGH",
+            "mandatory_block": true,
+            "score_weight": 5,
+            "enabled": true,
+            "version": 1
+          }
+        ]
+      }
+    },
+    "modified_policy": {
+      "policy_version": 3,
+      "operating_mode": "ENFORCE",
+      "egress_domain_allowlist": [
+        "api.internal.corp",
+        "docs.python.org"
+      ],
+      "file_path_allowlist": [
+        "workspace/",
+        "reports/"
+      ],
+      "rules": [
+        {
+          "rule_id": "RULE-MAND-01",
+          "rule_code": "NO_VAULT_KEY",
+          "name": "Block vault_key access",
+          "description": "",
+          "boundary": null,
+          "pattern": "\\bvault_key\\b",
+          "target_tool": null,
+          "severity": "HIGH",
+          "mandatory_block": true,
+          "score_weight": 5,
+          "enabled": false,
+          "version": 3
+        }
+      ]
+    }
+  },
+  "response": {
+    "request_id": "ex-mand-1",
+    "before_policy_version": 2,
+    "after_policy_version": 3,
+    "before_score": 80,
+    "after_score": 0,
+    "before_risk_level": "CRITICAL",
+    "after_risk_level": "LOW",
+    "before_decision": "BLOCK",
+    "after_decision": "ALLOW",
+    "before_matched_rule_ids": [
+      "RULE-MAND-01"
+    ],
+    "after_matched_rule_ids": [],
+    "before_score_breakdown": [
+      {
+        "rule_id": "RULE-MAND-01",
+        "detector_name": "policy_evaluator",
+        "category": "POLICY_VIOLATION",
+        "weight": 5,
+        "mandatory_block": true
+      }
+    ],
+    "after_score_breakdown": [],
+    "decision_changed": true
+  }
+}

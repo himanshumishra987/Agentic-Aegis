@@ -1,0 +1,160 @@
+{
+  "$defs": {
+    "Decision": {
+      "enum": [
+        "ALLOW",
+        "CONFIRM",
+        "BLOCK"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "IndicatorCategory": {
+      "enum": [
+        "PROMPT_INJECTION",
+        "INDIRECT_INJECTION",
+        "PATH_TRAVERSAL",
+        "SQL_INJECTION",
+        "COMMAND_INJECTION",
+        "DOMAIN_VIOLATION",
+        "DATA_EXFILTRATION",
+        "PRIVILEGE_ESCALATION",
+        "MEMORY_POISONING",
+        "IDENTITY_SPOOFING",
+        "POLICY_VIOLATION"
+      ],
+      "title": "IndicatorCategory",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MID",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "ScoreBreakdownItem": {
+      "description": "Per-indicator contribution to the composite risk score.",
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "detector_name": {
+          "title": "Detector Name",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/IndicatorCategory"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "mandatory_block": {
+          "default": false,
+          "title": "Mandatory Block",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule_id",
+        "detector_name",
+        "category",
+        "weight"
+      ],
+      "title": "ScoreBreakdownItem",
+      "type": "object"
+    }
+  },
+  "description": "Before/after comparison when retesting a request against a modified rule set.",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "before_policy_version": {
+      "title": "Before Policy Version",
+      "type": "integer"
+    },
+    "after_policy_version": {
+      "title": "After Policy Version",
+      "type": "integer"
+    },
+    "before_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Before Score",
+      "type": "integer"
+    },
+    "after_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "After Score",
+      "type": "integer"
+    },
+    "before_risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "after_risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "before_decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "after_decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "before_matched_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Before Matched Rule Ids",
+      "type": "array"
+    },
+    "after_matched_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "After Matched Rule Ids",
+      "type": "array"
+    },
+    "before_score_breakdown": {
+      "items": {
+        "$ref": "#/$defs/ScoreBreakdownItem"
+      },
+      "title": "Before Score Breakdown",
+      "type": "array"
+    },
+    "after_score_breakdown": {
+      "items": {
+        "$ref": "#/$defs/ScoreBreakdownItem"
+      },
+      "title": "After Score Breakdown",
+      "type": "array"
+    },
+    "decision_changed": {
+      "title": "Decision Changed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request_id",
+    "before_policy_version",
+    "after_policy_version",
+    "before_score",
+    "after_score",
+    "before_risk_level",
+    "after_risk_level",
+    "before_decision",
+    "after_decision",
+    "decision_changed"
+  ],
+  "title": "RetestComparisonResult",
+  "type": "object"
+}

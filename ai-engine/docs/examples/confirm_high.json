@@ -1,0 +1,86 @@
+{
+  "request": {
+    "request_id": "ex-high-1",
+    "boundary": "EGRESS",
+    "agent": {
+      "agent_id": "agent-001",
+      "claimed_agent_id": "agent-001",
+      "agent_name": "research-assistant",
+      "role_name": "analyst",
+      "allowed_tools": [
+        "read_file",
+        "query_db",
+        "http_fetch",
+        "send_email"
+      ],
+      "trust_tier": "STANDARD",
+      "is_active": true
+    },
+    "session": {
+      "session_id": "sess-example-1",
+      "turn_index": 1,
+      "conversation_history": [],
+      "prior_risk_flags": []
+    },
+    "prompt_text": null,
+    "untrusted_data": null,
+    "tool_name": "send_email",
+    "tool_arguments": {
+      "to": "partner@external.org",
+      "subject": "Update",
+      "body": "Summary attached"
+    },
+    "policy_config": {
+      "policy_version": 1,
+      "operating_mode": "ENFORCE",
+      "egress_domain_allowlist": [
+        "api.internal.corp",
+        "docs.python.org"
+      ],
+      "file_path_allowlist": [
+        "workspace/",
+        "reports/"
+      ],
+      "rules": []
+    }
+  },
+  "response": {
+    "request_id": "ex-high-1",
+    "risk_score": 65,
+    "risk_level": "HIGH",
+    "decision": "CONFIRM",
+    "mandatory_violation": false,
+    "reasons": [
+      "[EG-005] External email recipient domain 'external.org' requires scrutiny"
+    ],
+    "indicators": [
+      {
+        "category": "DATA_EXFILTRATION",
+        "severity": "HIGH",
+        "evidence": "[EG-005] External email recipient domain 'external.org' requires scrutiny",
+        "weight": 65,
+        "detector_name": "egress_allowlist_validator",
+        "rule_id": "EG-005"
+      }
+    ],
+    "score_breakdown": [
+      {
+        "rule_id": "EG-005",
+        "detector_name": "egress_allowlist_validator",
+        "category": "DATA_EXFILTRATION",
+        "weight": 65,
+        "mandatory_block": false
+      }
+    ],
+    "matched_rule_ids": [
+      "EG-005"
+    ],
+    "sanitized_arguments": {
+      "to": "partner@external.org",
+      "subject": "Update",
+      "body": "Summary attached"
+    },
+    "engine_version": "0.1.0",
+    "latency_ms": 0.064
+  }
+}

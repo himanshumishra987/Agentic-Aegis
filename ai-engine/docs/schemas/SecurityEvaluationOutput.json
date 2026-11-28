@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "Decision": {
+      "enum": [
+        "ALLOW",
+        "CONFIRM",
+        "BLOCK"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "IndicatorCategory": {
+      "enum": [
+        "PROMPT_INJECTION",
+        "INDIRECT_INJECTION",
+        "PATH_TRAVERSAL",
+        "SQL_INJECTION",
+        "COMMAND_INJECTION",
+        "DOMAIN_VIOLATION",
+        "DATA_EXFILTRATION",
+        "PRIVILEGE_ESCALATION",
+        "MEMORY_POISONING",
+        "IDENTITY_SPOOFING",
+        "POLICY_VIOLATION"
+      ],
+      "title": "IndicatorCategory",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MID",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "ScoreBreakdownItem": {
+      "description": "Per-indicator contribution to the composite risk score.",
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "detector_name": {
+          "title": "Detector Name",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/IndicatorCategory"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "mandatory_block": {
+          "default": false,
+          "title": "Mandatory Block",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule_id",
+        "detector_name",
+        "category",
+        "weight"
+      ],
+      "title": "ScoreBreakdownItem",
+      "type": "object"
+    },
+    "SecurityIndicator": {
+      "description": "Explainable signal emitted by a detector, validator, or policy rule.",
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/IndicatorCategory"
+        },
+        "severity": {
+          "$ref": "#/$defs/RiskLevel"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "detector_name": {
+          "title": "Detector Name",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "severity",
+        "evidence",
+        "weight",
+        "detector_name",
+        "rule_id"
+      ],
+      "title": "SecurityIndicator",
+      "type": "object"
+    }
+  },
+  "description": "Proposed shared output contract returned to FastAPI Gateway.",
+  "properties": {
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "risk_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Risk Score",
+      "type": "integer"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "mandatory_violation": {
+      "default": false,
+      "title": "Mandatory Violation",
+      "type": "boolean"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "indicators": {
+      "items": {
+        "$ref": "#/$defs/SecurityIndicator"
+      },
+      "title": "Indicators",
+      "type": "array"
+    },
+    "score_breakdown": {
+      "items": {
+        "$ref": "#/$defs/ScoreBreakdownItem"
+      },
+      "title": "Score Breakdown",
+      "type": "array"
+    },
+    "matched_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Rule Ids",
+      "type": "array"
+    },
+    "sanitized_arguments": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sanitized Arguments"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "latency_ms": {
+      "minimum": 0.0,
+      "title": "Latency Ms",
+      "type": "number"
+    }
+  },
+  "required": [
+    "risk_score",
+    "risk_level",
+    "decision",
+    "engine_version",
+    "latency_ms"
+  ],
+  "title": "SecurityEvaluationOutput",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-aegis-engine"
+version = "0.1.0"
+description = "Deterministic zero-trust security and policy engine for Agentic Aegis"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools]
+packages = ["aegis_engine", "detectors", "validators", "policies", "scoring", "memory", "schemas"]
+py-modules = ["engine", "config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

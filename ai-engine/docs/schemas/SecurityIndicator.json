@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "IndicatorCategory": {
+      "enum": [
+        "PROMPT_INJECTION",
+        "INDIRECT_INJECTION",
+        "PATH_TRAVERSAL",
+        "SQL_INJECTION",
+        "COMMAND_INJECTION",
+        "DOMAIN_VIOLATION",
+        "DATA_EXFILTRATION",
+        "PRIVILEGE_ESCALATION",
+        "MEMORY_POISONING",
+        "IDENTITY_SPOOFING",
+        "POLICY_VIOLATION"
+      ],
+      "title": "IndicatorCategory",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MID",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    }
+  },
+  "description": "Explainable signal emitted by a detector, validator, or policy rule.",
+  "properties": {
+    "category": {
+      "$ref": "#/$defs/IndicatorCategory"
+    },
+    "severity": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "evidence": {
+      "title": "Evidence",
+      "type": "string"
+    },
+    "weight": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Weight",
+      "type": "integer"
+    },
+    "detector_name": {
+      "title": "Detector Name",
+      "type": "string"
+    },
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "severity",
+    "evidence",
+    "weight",
+    "detector_name",
+    "rule_id"
+  ],
+  "title": "SecurityIndicator",
+  "type": "object"
+}

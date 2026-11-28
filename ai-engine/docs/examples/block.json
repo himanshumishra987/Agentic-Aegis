@@ -1,0 +1,82 @@
+{
+  "request": {
+    "request_id": "ex-block-1",
+    "boundary": "EGRESS",
+    "agent": {
+      "agent_id": "agent-001",
+      "claimed_agent_id": "agent-001",
+      "agent_name": "research-assistant",
+      "role_name": "analyst",
+      "allowed_tools": [
+        "read_file",
+        "query_db",
+        "http_fetch",
+        "send_email"
+      ],
+      "trust_tier": "STANDARD",
+      "is_active": true
+    },
+    "session": {
+      "session_id": "sess-example-1",
+      "turn_index": 1,
+      "conversation_history": [],
+      "prior_risk_flags": []
+    },
+    "prompt_text": null,
+    "untrusted_data": null,
+    "tool_name": "read_file",
+    "tool_arguments": {
+      "path": "../../etc/passwd"
+    },
+    "policy_config": {
+      "policy_version": 1,
+      "operating_mode": "ENFORCE",
+      "egress_domain_allowlist": [
+        "api.internal.corp",
+        "docs.python.org"
+      ],
+      "file_path_allowlist": [
+        "workspace/",
+        "reports/"
+      ],
+      "rules": []
+    }
+  },
+  "response": {
+    "request_id": "ex-block-1",
+    "risk_score": 90,
+    "risk_level": "CRITICAL",
+    "decision": "BLOCK",
+    "mandatory_violation": true,
+    "reasons": [
+      "[TA-001] Path traversal or absolute OS path blocked at 'path': '../../etc/passwd'"
+    ],
+    "indicators": [
+      {
+        "category": "PATH_TRAVERSAL",
+        "severity": "CRITICAL",
+        "evidence": "[TA-001] Path traversal or absolute OS path blocked at 'path': '../../etc/passwd'",
+        "weight": 90,
+        "detector_name": "tool_argument_validator",
+        "rule_id": "TA-001"
+      }
+    ],
+    "score_breakdown": [
+      {
+        "rule_id": "TA-001",
+        "detector_name": "tool_argument_validator",
+        "category": "PATH_TRAVERSAL",
+        "weight": 90,
+        "mandatory_block": true
+      }
+    ],
+    "matched_rule_ids": [
+      "TA-001"
+    ],
+    "sanitized_arguments": {
+      "path": "../../etc/passwd"
+    },
+    "engine_version": "0.1.0",
+    "latency_ms": 0.042
+  }
+}

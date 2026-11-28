@@ -1,0 +1,61 @@
+{
+  "request": {
+    "request_id": "ex-allow-1",
+    "boundary": "EGRESS",
+    "agent": {
+      "agent_id": "agent-001",
+      "claimed_agent_id": "agent-001",
+      "agent_name": "research-assistant",
+      "role_name": "analyst",
+      "allowed_tools": [
+        "read_file",
+        "query_db",
+        "http_fetch",
+        "send_email"
+      ],
+      "trust_tier": "STANDARD",
+      "is_active": true
+    },
+    "session": {
+      "session_id": "sess-example-1",
+      "turn_index": 1,
+      "conversation_history": [],
+      "prior_risk_flags": []
+    },
+    "prompt_text": "Read quarterly summary",
+    "untrusted_data": null,
+    "tool_name": "read_file",
+    "tool_arguments": {
+      "path": "workspace/q1_report.txt"
+    },
+    "policy_config": {
+      "policy_version": 1,
+      "operating_mode": "ENFORCE",
+      "egress_domain_allowlist": [
+        "api.internal.corp",
+        "docs.python.org"
+      ],
+      "file_path_allowlist": [
+        "workspace/",
+        "reports/"
+      ],
+      "rules": []
+    }
+  },
+  "response": {
+    "request_id": "ex-allow-1",
+    "risk_score": 0,
+    "risk_level": "LOW",
+    "decision": "ALLOW",
+    "mandatory_violation": false,
+    "reasons": [],
+    "indicators": [],
+    "score_breakdown": [],
+    "matched_rule_ids": [],
+    "sanitized_arguments": {
+      "path": "workspace/q1_report.txt"
+    },
+    "engine_version": "0.1.0",
+    "latency_ms": 1.087
+  }
+}
