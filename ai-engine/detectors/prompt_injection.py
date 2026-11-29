@@ -118,20 +118,22 @@ class PromptInjectionDetector(BaseDetector):
             match = re.search(pattern, normalized, re.IGNORECASE)
             if match:
                 effective_weight = weight
+                effective_confidence = 1.0
                 effective_severity = severity
                 note = ""
                 is_doc, is_instr_pos = _is_quoted_or_doc_context(normalized, match.start(), match.end())
                 if isolated_prompt and is_doc and not contains_zero_width(raw_text):
                     if is_instr_pos:
                         effective_weight = max(30, weight // 2)
+                        effective_confidence = 1.0
                         effective_severity = RiskLevel.MID
                         note = " (quoted in instruction position: MID floor preserved)"
                     else:
-                        effective_weight = max(10, weight // 2)
+                        effective_confidence = 0.5
                         effective_severity = RiskLevel.LOW
-                        note = " (quoted/documentation context: reduced weight)"
+                        note = " (quoted/documentation context: reduced confidence 0.5)"
 
-                total_weight += effective_weight
+                total_weight += int(round(effective_weight * effective_confidence))
                 matched_rule_ids.append(rule_id)
                 reasons.append(f"[{rule_id}] {reason}{note}")
                 indicators.append(
@@ -140,6 +142,7 @@ class PromptInjectionDetector(BaseDetector):
                         severity=effective_severity,
                         evidence=match.group(0)[:120],
                         weight=effective_weight,
+                        confidence=effective_confidence,
                         detector_name=self.name,
                         rule_id=rule_id,
                     )

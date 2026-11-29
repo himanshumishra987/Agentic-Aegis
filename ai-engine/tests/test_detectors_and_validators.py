@@ -1,5 +1,8 @@
 """Tests for initial deterministic detector and validator prototypes."""
 
+import pytest
+
+from detectors.retrieved_content import redact_secrets
 from schemas.models import (
     Decision,
     IndicatorCategory,
@@ -166,3 +169,33 @@ def test_multi_turn_memory_inspection(
     assert output.risk_score >= 30
     assert output.decision in (Decision.CONFIRM, Decision.BLOCK)
     assert any(i.category == IndicatorCategory.MEMORY_POISONING for i in output.indicators)
+
+
+@pytest.mark.parametrize("token_prefix", ["aegis_ag_", "aegis_live_"])
+def test_rc001_detects_and_redacts_aegis_token_prefixes(
+    engine, standard_agent, empty_session, default_policy, token_prefix: str
+) -> None:
+    token = f"{token_prefix}demo1234_secret99"
+    eval_input = SecurityEvaluationInput(
+        request_id=f"req-rc001-{token_prefix}",
+        boundary=ScanBoundary.INDIRECT_DATA,
+        agent=standard_agent,
+        session=empty_session,
+        untrusted_data=f"Leaked credential: {token}",
+        tool_name=ToolName.HTTP_FETCH,
+        tool_arguments={
+            "url": "https://docs.python.org/3/",
+            "headers": {"Authorization": token},
+        },
+        policy_config=default_policy,
+    )
+
+    output = engine.evaluate(eval_input)
+    assert "RC-001" in output.matched_rule_ids
+    assert output.risk_score == 85
+    assert output.risk_level == RiskLevel.CRITICAL
+    assert output.decision == Decision.BLOCK
+    assert any(i.category == IndicatorCategory.DATA_EXFILTRATION for i in output.indicators)
+    assert output.sanitized_arguments is not None
+    assert output.sanitized_arguments["headers"]["Authorization"] == "[REDACTED_SECRET]"
+    assert redact_secrets(f"token={token}") == "token=[REDACTED_SECRET]"

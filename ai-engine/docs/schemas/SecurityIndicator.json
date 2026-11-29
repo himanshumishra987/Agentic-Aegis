@@ -46,6 +46,13 @@
       "title": "Weight",
       "type": "integer"
     },
+    "confidence": {
+      "default": 1.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
     "detector_name": {
       "title": "Detector Name",
       "type": "string"

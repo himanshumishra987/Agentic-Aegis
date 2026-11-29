@@ -200,6 +200,8 @@ class SecurityEngine:
                     detector_name="security_engine_guard",
                     category=IndicatorCategory.POLICY_VIOLATION,
                     weight=100,
+                    confidence=1.0,
+                    contribution=100.0,
                     mandatory_block=True,
                 )
             ],

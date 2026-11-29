@@ -59,6 +59,7 @@
         "severity": "HIGH",
         "evidence": "[EG-005] External email recipient domain 'external.org' requires scrutiny",
         "weight": 65,
+        "confidence": 1.0,
         "detector_name": "egress_allowlist_validator",
         "rule_id": "EG-005"
       }
@@ -69,6 +70,8 @@
         "detector_name": "egress_allowlist_validator",
         "category": "DATA_EXFILTRATION",
         "weight": 65,
+        "confidence": 1.0,
+        "contribution": 65.0,
         "mandatory_block": false
       }
     ],
@@ -81,6 +84,6 @@
       "body": "Summary attached"
     },
     "engine_version": "0.1.0",
-    "latency_ms": 0.064
+    "latency_ms": 0.11
   }
 }

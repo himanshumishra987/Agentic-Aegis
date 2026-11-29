@@ -105,6 +105,8 @@
         "detector_name": "policy_evaluator",
         "category": "POLICY_VIOLATION",
         "weight": 5,
+        "confidence": 1.0,
+        "contribution": 5.0,
         "mandatory_block": true
       }
     ],

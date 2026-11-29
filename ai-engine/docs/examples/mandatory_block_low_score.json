@@ -70,6 +70,7 @@
         "severity": "HIGH",
         "evidence": "Rule NO_VAULT_KEY (Block vault_key access) matched",
         "weight": 5,
+        "confidence": 1.0,
         "detector_name": "policy_evaluator",
         "rule_id": "RULE-MAND-01"
       }
@@ -80,6 +81,8 @@
         "detector_name": "policy_evaluator",
         "category": "POLICY_VIOLATION",
         "weight": 5,
+        "confidence": 1.0,
+        "contribution": 5.0,
         "mandatory_block": true
       }
     ],
@@ -88,6 +91,6 @@
     ],
     "sanitized_arguments": null,
     "engine_version": "0.1.0",
-    "latency_ms": 0.067
+    "latency_ms": 0.127
   }
 }

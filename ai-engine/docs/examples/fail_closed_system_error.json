@@ -18,6 +18,7 @@
         "severity": "CRITICAL",
         "evidence": "prompt_text exceeds max_content_length (40000 > 32768)",
         "weight": 100,
+        "confidence": 1.0,
         "detector_name": "security_engine_guard",
         "rule_id": "SYS-SIZE-001"
       }
@@ -28,6 +29,8 @@
         "detector_name": "security_engine_guard",
         "category": "POLICY_VIOLATION",
         "weight": 100,
+        "confidence": 1.0,
+        "contribution": 100.0,
         "mandatory_block": true
       }
     ],
@@ -36,6 +39,6 @@
     ],
     "sanitized_arguments": null,
     "engine_version": "0.1.0",
-    "latency_ms": 0.003
+    "latency_ms": 0.005
   }
 }

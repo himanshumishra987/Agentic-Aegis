@@ -1,4 +1,4 @@
-"""Composite risk score aggregator with mandatory policy override protection."""
+"""Composite risk score aggregator with confidence weighting and mandatory override protection."""
 
 from dataclasses import dataclass
 
@@ -26,7 +26,7 @@ class CompositeScoreResult:
 
 
 class CompositeScorer:
-    """Aggregates detector, validator, and policy outputs without ever bypassing mandatory rules."""
+    """Aggregates detector, validator, and policy indicators via sum(weight_i * confidence_i)."""
 
     def score(
         self,
@@ -43,11 +43,14 @@ class CompositeScorer:
                 detector_name=ind.detector_name,
                 category=ind.category,
                 weight=ind.weight,
+                confidence=ind.confidence,
+                contribution=round(ind.weight * ind.confidence, 4),
                 mandatory_block=policy_result.mandatory_violation,
             )
             for ind in policy_result.indicators
         ]
 
+        # Only individual indicators are summed; aggregate score_contribution is never double-counted.
         for det in detections:
             if not det.triggered:
                 continue
@@ -63,13 +66,15 @@ class CompositeScorer:
                         detector_name=ind.detector_name,
                         category=ind.category,
                         weight=ind.weight,
+                        confidence=ind.confidence,
+                        contribution=round(ind.weight * ind.confidence, 4),
                         mandatory_block=det.mandatory_block,
                     )
                 )
 
-        # Build composite score directly from weighted indicators.
-        raw_score = sum(item.weight for item in score_breakdown)
-        bounded_score = max(0, min(100, raw_score))
+        # Contract formula: risk_score = min(100, sum(weight_i * confidence_i))
+        raw_score = sum(item.weight * item.confidence for item in score_breakdown)
+        bounded_score = max(0, min(100, int(round(raw_score))))
         if mandatory_violation:
             bounded_score = max(bounded_score, 80)
 

@@ -57,6 +57,7 @@
         "severity": "CRITICAL",
         "evidence": "[TA-001] Path traversal or absolute OS path blocked at 'path': '../../etc/passwd'",
         "weight": 90,
+        "confidence": 1.0,
         "detector_name": "tool_argument_validator",
         "rule_id": "TA-001"
       }
@@ -67,6 +68,8 @@
         "detector_name": "tool_argument_validator",
         "category": "PATH_TRAVERSAL",
         "weight": 90,
+        "confidence": 1.0,
+        "contribution": 90.0,
         "mandatory_block": true
       }
     ],
@@ -77,6 +80,6 @@
       "path": "../../etc/passwd"
     },
     "engine_version": "0.1.0",
-    "latency_ms": 0.042
+    "latency_ms": 0.071
   }
 }

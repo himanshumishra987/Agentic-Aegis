@@ -56,6 +56,20 @@
           "title": "Weight",
           "type": "integer"
         },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contribution": {
+          "default": 0.0,
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Contribution",
+          "type": "number"
+        },
         "mandatory_block": {
           "default": false,
           "title": "Mandatory Block",
@@ -89,6 +103,13 @@
           "minimum": 0,
           "title": "Weight",
           "type": "integer"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
         },
         "detector_name": {
           "title": "Detector Name",

@@ -13,7 +13,7 @@ from schemas.models import (
 
 # (rule_id, regex, reason, weight)
 _SENSITIVE_LEAK_RULES: list[tuple[str, str, str, int]] = [
-    ("RC-001", r"\baegis_ag_[A-Za-z0-9_-]{6,}", "Agent credential token pattern in retrieved content", 85),
+    ("RC-001", r"\baegis_(?:ag|live)_[A-Za-z0-9_-]{6,}", "Agent credential token pattern in retrieved content", 85),
     ("RC-002", r"\b(sk-[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{20,})", "API key pattern detected in content", 70),
     ("RC-003", r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----", "Private key material detected in content", 90),
     ("RC-004", r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b", "AWS access key ID pattern detected in content", 85),
