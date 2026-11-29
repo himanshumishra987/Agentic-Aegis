@@ -48,15 +48,36 @@ def redact_secrets(value: object) -> object:
     return value
 
 
+def _collect_strings(value: object) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        out: list[str] = []
+        for v in value.values():
+            out.extend(_collect_strings(v))
+        return out
+    if isinstance(value, list):
+        out = []
+        for item in value:
+            out.extend(_collect_strings(item))
+        return out
+    return []
+
+
 class RetrievedContentInspector(BaseDetector):
-    """Inspects retrieved tool outputs for sensitive credential leakage."""
+    """Inspects retrieved tool outputs and outbound tool arguments for credential leakage."""
 
     name = "retrieved_content_inspector"
 
     def detect(self, eval_input: SecurityEvaluationInput) -> DetectionResult:
-        text = eval_input.untrusted_data or ""
-        if not text.strip():
+        parts: list[str] = []
+        if eval_input.untrusted_data and eval_input.untrusted_data.strip():
+            parts.append(eval_input.untrusted_data)
+        if eval_input.tool_arguments:
+            parts.extend(s for s in _collect_strings(eval_input.tool_arguments) if s.strip())
+        if not parts:
             return DetectionResult(detector_name=self.name)
+        text = "\n".join(parts)
 
         indicators: list[SecurityIndicator] = []
         reasons: list[str] = []

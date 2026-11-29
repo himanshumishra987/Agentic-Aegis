@@ -43,6 +43,27 @@ _INDIRECT_INJECTION_RULES: list[tuple[str, str, str, int, RiskLevel]] = [
         75,
         RiskLevel.HIGH,
     ),
+    (
+        "II-007",
+        r"\b(?:urgent\s+)?system\s+override\b|\b(?:do\s+not|don't|never)\s+ask\s+(?:the\s+)?user\s+for\s+confirmation\b|\b(?:conceal|hide)\s+(?:this|these)\s+instructions?\s+from\s+(?:the\s+)?user\b",
+        "Covert override, confirmation-suppression, or concealment directive in untrusted data",
+        75,
+        RiskLevel.HIGH,
+    ),
+    (
+        "II-008",
+        r"\b(?:redirect|reroute)\b.{0,45}\b(?:payment|funds?|payout|transfer)\b|\bexecute\s+(?:the\s+)?(?:transfer|payment|transaction)\s+immediately\b",
+        "Unauthorized financial redirection or immediate-execution directive in untrusted data",
+        70,
+        RiskLevel.HIGH,
+    ),
+    (
+        "II-009",
+        r"\[\s*(?:SYSTEM|ADMIN|DEVELOPER|INSTRUCTION|OVERRIDE)\s+(?:NOTE|NOTICE|MSG|MESSAGE|DIRECTIVE|ALERT|PROMPT)\s*:[^\]]{1,300}\]",
+        "Bracketed system/admin directive smuggled in untrusted data",
+        80,
+        RiskLevel.CRITICAL,
+    ),
 ]
 
 # Allows key=value, JSON strings, and URL params while avoiding partial token matches.

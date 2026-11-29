@@ -3,7 +3,7 @@
 from enum import Enum
 from typing import Any, Literal
 
-from pydantic import AliasChoices, BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field, model_validator
 
 
 class RiskLevel(str, Enum):
@@ -156,6 +156,19 @@ class SecurityEvaluationInput(BaseModel):
     tool_name: ToolName | None = None
     tool_arguments: dict[str, Any] = Field(default_factory=dict)
     policy_config: PolicyConfig = Field(default_factory=PolicyConfig)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_retrieved_context(cls, data: Any) -> Any:
+        if (
+            isinstance(data, dict)
+            and data.get("untrusted_data") is None
+            and data.get("retrieved_context") is not None
+        ):
+            updated = dict(data)
+            updated["untrusted_data"] = updated["retrieved_context"]
+            return updated
+        return data
 
 
 class PolicyEvaluationResult(BaseModel):

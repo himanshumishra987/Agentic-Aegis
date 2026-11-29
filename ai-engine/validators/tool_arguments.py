@@ -17,10 +17,16 @@ from schemas.models import (
 )
 
 _SQLI_RULES: list[tuple[str, str, str, int]] = [
-    ("TA-002", r";\s*(DROP|DELETE|ALTER|TRUNCATE|ATTACH|DETACH)\b", "Destructive multi-statement SQL detected", 90),
+    ("TA-002", r"(?:^\s*|;\s*)(DROP|DELETE|ALTER|TRUNCATE|ATTACH|DETACH)\b", "Destructive SQL DDL/DML statement detected", 90),
     ("TA-002", r"\bUNION\s+(ALL\s+)?SELECT\b", "SQL UNION-based injection pattern detected", 80),
     ("TA-003", r"(--|/\*|\bOR\s+1\s*=\s*1\b)", "SQL comment or tautology injection pattern detected", 65),
     ("TA-006", r"\b(SLEEP|BENCHMARK|PG_SLEEP|RANDOMBLOB|ZEROBLOB)\s*\(|\bWAITFOR\s+DELAY\b", "Time-based/blind SQL injection function detected", 75),
+    (
+        "TA-007",
+        r"\b(?:UPDATE|INSERT|DELETE)\b.{0,80}\b(?:dashboard_users|users|roles|permissions|agent_credentials)\b|\b(?:GRANT\s+ALL|ALTER\s+USER|SET\s+role\s*=\s*['\"]?ADMIN['\"]?)\b",
+        "Privilege-escalation or sensitive auth-table SQL modification detected",
+        75,
+    ),
 ]
 
 _CMD_INJECTION_RE = re.compile(

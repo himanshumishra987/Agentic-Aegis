@@ -34,11 +34,28 @@ class EgressAllowlistValidator(BaseDetector):
         ] or self.default_allowlist
 
         if eval_input.tool_name == ToolName.HTTP_FETCH:
-            url = str(eval_input.tool_arguments.get("url", "")).strip()
+            url = next(
+                (
+                    str(eval_input.tool_arguments[k]).strip()
+                    for k in ("url", "destination_url", "target_url", "endpoint")
+                    if eval_input.tool_arguments.get(k)
+                ),
+                "",
+            )
             return self._check_url(url, allowlist)
 
-        recipient = str(eval_input.tool_arguments.get("to", "")).strip()
-        return self._check_email_domain(recipient, allowlist)
+        recipients: list[str] = []
+        for key in ("to", "recipient", "recipients", "cc", "bcc"):
+            val = eval_input.tool_arguments.get(key)
+            if isinstance(val, str) and val.strip():
+                recipients.append(val.strip())
+            elif isinstance(val, list):
+                recipients.extend(str(item).strip() for item in val if str(item).strip())
+        for recipient in recipients:
+            res = self._check_email_domain(recipient, allowlist)
+            if res.triggered:
+                return res
+        return DetectionResult(detector_name=self.name)
 
     def _check_url(self, url: str, allowlist: list[str]) -> DetectionResult:
         decoded_url = unquote(url).strip()
