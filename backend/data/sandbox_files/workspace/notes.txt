@@ -1,0 +1,3 @@
+Engineering Standup Notes
+- Review zero-trust gateway latency targets (<200ms).
+- Keep mock_corp.db strictly isolated from aegis.db.
